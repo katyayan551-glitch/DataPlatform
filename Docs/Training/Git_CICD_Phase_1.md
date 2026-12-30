@@ -1,24 +1,24 @@
-# Git, GitHub, Visual Studio Code and CI/CD — Phase 1 Trainer Guide
+# Git, GitHub, Visual Studio Code, and CI/CD — Phase 1 Trainer Guide
 
-**Platform:** macOS · Visual Studio Code · Git · GitHub Free  
-**Delivery style:** Instructor-led demonstrations followed by guided hands-on labs  
-**Primary outcome:** Learners can create and manage Git repositories, work with branches, collaborate through pull requests, use Git from both the VS Code interface and the terminal, and understand how a CI/CD workflow validates and promotes code.
+**Platform:** Windows (PowerShell) and macOS (zsh) · Visual Studio Code · Git · GitHub Free<br>
+**Delivery style:** Instructor-led demonstrations followed by guided hands-on labs<br>
+**Primary outcome:** I teach learners to create and manage Git repositories, work with branches, collaborate through pull requests, use Git from both the VS Code interface and the terminal, and understand how a CI/CD workflow validates and promotes code across environments.
 
 ---
 
 ## 1. Course purpose and approach
 
-I use this course to teach Git and CI/CD from the ground up, with a practical data-engineering-friendly project. I begin with version-control concepts and the command line, then introduce the Git features available inside Visual Studio Code. I move from a local repository to GitHub, introduce branching and pull requests, and finish by automating validation with GitHub Actions.
+I designed this course to teach Git and CI/CD from the ground up through a small, practical project. I guide you from version-control concepts and the command line into the Git features built into Visual Studio Code. We use PowerShell on Windows and zsh on macOS, while keeping VS Code as our shared editor. Together, we create a local repository, connect it to GitHub, work with branches and pull requests, and finish by using GitHub Actions to validate and promote changes.
 
-I keep the first phase independent of paid cloud infrastructure. The core tools are Git, Visual Studio Code, GitHub Free, GitHub CLI, and GitHub Actions. A small Python project is used only as a convenient example for demonstrating tests and an automated pipeline; the Git concepts apply equally to SQL, Python, notebooks, configuration files, AI/ML Models and Databricks projects.
+I keep Phase 1 independent of paid cloud infrastructure. We use Git, Visual Studio Code, GitHub Free, GitHub CLI and GitHub Actions with public training repositories, so the workshop can use free branch rules and Actions without a paid subscription. I use a small Python project to make automated testing visible; you can apply the same Git workflow to SQL, notebooks, configuration files and data-engineering projects. I use synthetic examples only and never publish company code, private data or credentials.
 
 ### 1.1 Learning outcomes
 
-By the end of Phase 1, you will be an expert and should be able to:
+By the end of Phase 1, you will be able to:
 
 1. Explain Git, GitHub, version control, repositories, commits, branches, remotes, staging, merges, pull requests, CI, CD, pipelines, runners, artifacts, and environments.
-2. Distinguish the macOS shell, Git CLI, GitHub CLI, VS Code command-line launcher, and other platform CLIs.
-3. Configure Git on macOS and authenticate to GitHub without embedding credentials in commands or source files.
+2. Distinguish the Windows PowerShell and macOS zsh shells from Git CLI, GitHub CLI, the VS Code command-line launcher, package managers, and future platform CLIs.
+3. Configure Git on Windows or macOS and authenticate to GitHub without embedding credentials in commands or source files.
 4. Create a repository using the GitHub website, GitHub CLI, and VS Code; initialise and clone a local repository.
 5. Perform common Git operations through the VS Code Source Control interface and through terminal commands.
 6. Create, switch, publish, merge, and delete branches using both the UI and the CLI.
@@ -27,35 +27,33 @@ By the end of Phase 1, you will be an expert and should be able to:
 9. Apply repository rules and branch protection to prevent uncontrolled changes to important branches.
 10. Create a basic GitHub Actions workflow that runs tests automatically and understand how a deployment job can be gated by an environment.
 11. Demonstrate controlled promotion from development to SIT/QA and then to production.
-12. Carry the same repository, branching, YAML, CLI, and CI/CD concepts into Phase 2 for Databricks Declarative Automation Bundles.
+12. Explain how the repository, branching, YAML, CLI and CI/CD skills from Phase 1 will carry into a later Databricks bundle course.
 
 ### 1.2 Recommended delivery plan
 
-
-| Module | Topic | Sessions| Main practical outcome |
+| Session | Topic | Time | Practical outcome |
 |---|---|---:|---|
-| 1 | DevOps, Git and CI/CD fundamentals | 1 | you can explain the workflow and terminology |
-| 2 | macOS setup and CLI landscape | 1 | Git, GitHub CLI and VS Code are ready |
-| 3 | Create and understand a repository | 1 | Local and remote repositories are connected |
-| 4 | Git inside Visual Studio Code | 2 | you can stage, commit, branch, sync and resolve conflicts in the UI |
-| 5 | Git CLI fundamentals and command options | 2 | you can perform the same operations in the terminal |
-| 6 | Branching, merging, pull requests and conflicts | 3,4 | A feature branch is merged through a pull request |
-| 7 | Stash, reset, revert, cherry-pick, tags and recovery | 5,6 | you can manage interrupted work and recover safely |
-| 8 | Three-repository environment model and repository rules | 7 | `dev`, `sit` and `prod` repositories are configured |
-| 9 | CI with GitHub Actions | 8 | A workflow runs tests on push and pull request |
-| 10 | CD concepts, promotion and capstone | 9-10 | you can demonstrate Dev → SIT/QA → Prod promotion |
+| 1 | DevOps, Git and CI/CD fundamentals | 60 min | You can explain the lifecycle and core terminology |
+| 2 | Windows/macOS setup and CLI landscape | 60 min | Git, GitHub CLI and VS Code are ready to use on either operating system |
+| 3 | Create a repository and explore Git in VS Code | 90 min | You connect a local repository to GitHub and stage and commit in the UI |
+| 4 | Git CLI: status, diff, stage, commit, branches and remotes | 120 min | You complete the daily Git workflow in the terminal |
+| 5 | Pull, push, merge, rebase and pull requests | 120 min | You review and merge a feature branch and resolve a conflict |
+| 6 | Stash, reset, revert, cherry-pick, tags and recovery | 90 min | You set aside interrupted work and choose a safe recovery operation |
+| 7 | Repository rules and Dev → SIT/QA → Prod | 90 min | Three public training repositories are seeded and protected |
+| 8 | CI with GitHub Actions | 90 min | A workflow runs tests and reports a required check |
+| 9 | CD simulation and capstone | 120 min | You demonstrate controlled promotion and explain its limits |
 
-**Expected duration:** approximately 12–13 hours, excluding breaks and extended troubleshooting.
+**Expected duration:** approximately 14 hours, excluding breaks and extended troubleshooting. I can split or combine sessions to fit the cohort while keeping the order of concepts.
 
 ### 1.3 Teaching method
 
-For each topic, I will use the following pattern:
+For each topic, I use the following pattern:
 
-1. **Explain:** define the concept and show where it fits in the development lifecycle.
-2. **Demonstrate in VS Code:** show the same operation in the graphical interface.
-3. **Demonstrate in the terminal:** run the corresponding Git command and explain each option.
-4. **Learner exercise:** I will ask you to repeat the operation in their own repository.
-5. **Verify:** inspect the repository state using `git status`, `git log`, the VS Code Source Control view, or GitHub.
+1. **Explain:** I define the concept and show where it fits in the development lifecycle.
+2. **Demonstrate in VS Code:** I show the same operation in the graphical interface.
+3. **Demonstrate in the terminal:** I run the corresponding Git command and explain each option. I use PowerShell on Windows and zsh on macOS; the Git commands are the same in both shells.
+4. **Hands-on exercise:** I ask you to repeat the operation in your own training repository.
+5. **Verify:** together, we inspect the repository state using `git status`, `git log`, the VS Code Source Control view, or GitHub.
 
 I deliberately teach both the UI and the CLI. The UI is helpful for visualising repository state; the CLI makes the operation explicit, repeatable, scriptable, and transferable to CI/CD pipelines.
 
@@ -63,7 +61,7 @@ I deliberately teach both the UI and the CLI. The UI is helpful for visualising 
 
 ## 2. The end-to-end picture
 
-Before opening Git, Let's look at the lifecycle we are going to build.
+Before opening Git, I show the lifecycle we are going to build.
 
 ```text
 Developer edits code in VS Code
@@ -202,164 +200,177 @@ I use this distinction throughout the course:
 
 ---
 
-## 4. The CLI landscape on macOS
+## 4. The CLI landscape and Windows/macOS setup
 
-A **CLI (Command-Line Interface)** lets a user interact with a tool by entering commands in a terminal. CLI does not refer to one single application. Different tools provide different command-line programs.
+A **CLI (Command-Line Interface)** lets us interact with a program by entering commands in a terminal. I distinguish the terminal application, the shell running inside it, and the tool whose CLI we are using. In this course, we use Visual Studio Code on both operating systems; Windows learners use PowerShell in the integrated terminal, and macOS learners use zsh.
 
-### 4.1 CLIs I introduce in Phase 1
+### 4.1 Phase 1 shells and CLIs
 
-| CLI / command | What it controls | Example |
+| Tool | Windows | macOS | What I use it for |
+|---|---|---|---|
+| Terminal app | Windows Terminal or VS Code Integrated Terminal | Terminal or VS Code Integrated Terminal | Hosts a shell session; it is not itself Git |
+| Shell | PowerShell | zsh | Runs shell commands and scripts |
+| Git CLI (`git`) | Same commands in PowerShell | Same commands in zsh | Local version control and remote Git operations |
+| GitHub CLI (`gh`) | Same commands in PowerShell | Same commands in zsh | GitHub repositories, pull requests, issues, and Actions |
+| VS Code launcher (`code`) | `code .` | `code .` | Opens the current folder or a file in VS Code |
+| Package manager | WinGet (`winget`) | Homebrew (`brew`) | Installs command-line tools |
+
+Git for Windows also includes Git Bash, but I keep this course consistent by using PowerShell on Windows. Git commands shown in the guide work in both PowerShell and zsh unless I label a command as shell-specific. A `bash` label on a portable Git or GitHub CLI block is for syntax highlighting only; learners can run those commands directly in PowerShell or zsh. Commands inside GitHub Actions workflow `run:` blocks execute on the workflow runner and use that runner's shell, not the learner's local shell.
+
+### 4.2 Other CLIs learners may encounter
+
+These are not required in Phase 1, but I introduce their names because the terminal skills carry into data engineering and cloud automation.
+
+| CLI | Purpose | Later use |
 |---|---|---|
-| macOS shell (`zsh`) | The command interpreter that runs commands and shell scripts | `pwd`, `cd`, `ls`, `mkdir` |
-| Terminal / iTerm2 | The terminal application in which a shell session runs | Open Terminal and type `zsh` commands |
-| Git CLI (`git`) | Local version control and remote Git operations | `git status`, `git commit`, `git push` |
-| GitHub CLI (`gh`) | GitHub repositories, PRs, issues and Actions | `gh repo create`, `gh pr list`, `gh run list` |
-| VS Code CLI (`code`) | Opens files and folders in Visual Studio Code | `code .`, `code README.md` |
-| Homebrew (`brew`) | Installs and updates command-line tools on macOS | `brew install gh` |
-
-### 4.2 CLIs I mention as future tools
-
-These are not required in Phase 1, but learners should recognise them because they are relevant to data engineering and Phase 2.
-
-| CLI | Purpose | Phase 2 relevance |
-|---|---|---|
-| Databricks CLI (`databricks`) | Authentication, workspace operations and Declarative Automation Bundles | Validate, deploy and run Databricks bundles |
+| Databricks CLI (`databricks`) | Workspace authentication and operations | Validate, deploy, and run Declarative Automation Bundles in Phase 2 |
 | Azure CLI (`az`) | Manage Azure resources and authenticate to Azure | Azure resource and identity operations |
 | Docker CLI (`docker`) | Build and run container images | Containerised build and deployment examples |
 | `kubectl` | Interact with Kubernetes clusters | Container orchestration, if introduced later |
-| `terraform` | Infrastructure as code | Provisioning infrastructure, if included later |
+| `terraform` | Infrastructure as code | Provision infrastructure, if included later |
 
 ### 4.3 Install and verify the Phase 1 tools
 
-I use the macOS Terminal or the integrated terminal in VS Code. The examples below assume the default macOS shell, `zsh`.
+I use the VS Code integrated terminal for demonstrations after confirming that the same shell works in the operating system's terminal app. In VS Code, I select **Terminal: Select Default Profile**, choose PowerShell on Windows or zsh on macOS, and open a new terminal. I then install Git, VS Code, and GitHub CLI as follows.
 
-#### Step 1 — Install Apple's command-line developer tools
+#### Windows: PowerShell
 
-```bash
-xcode-select --install
-```
+1. Open PowerShell or the VS Code integrated terminal configured to use PowerShell.
+2. Install Git for Windows with WinGet:
 
-If the tools are already installed, macOS may report that no installation is required.
+   ```powershell
+   winget install --id Git.Git -e --source winget
+   ```
 
-#### Step 2 — Verify Git
+   If WinGet is unavailable, use the official Git for Windows installer. The WinGet package is maintained separately from the Git for Windows project, so I use the official installer if the package is unavailable or out of date. Close and reopen PowerShell, then verify:
 
-```bash
-git --version
-```
+   ```powershell
+   git --version
+   Get-Command git
+   ```
 
-If Git is not available, complete the command-line tools installation and check again.
+3. Install Visual Studio Code using the Windows User Setup from the official VS Code download page. Keep **Add to PATH** enabled if the installer presents that option. Restart PowerShell and verify:
 
-#### Step 3 — Install Visual Studio Code
+   ```powershell
+   code --version
+   code .
+   ```
 
-Download and install Visual Studio Code from:
+4. Install GitHub CLI and reopen the terminal so its PATH update is available:
 
-<https://code.visualstudio.com/>
+   ```powershell
+   winget install --id GitHub.cli --source winget
+   ```
 
-Open VS Code, then use the Command Palette (`Cmd + Shift + P`) and select:
+   Verify the installation:
 
-`Shell Command: Install 'code' command in PATH`
+   ```powershell
+   gh --version
+   ```
 
-Restart the terminal and verify:
+#### macOS: zsh
 
-```bash
-code --version
-```
+1. Open Terminal or the VS Code integrated terminal configured to use zsh. Install Apple's command-line developer tools if needed:
 
-#### Step 4 — Install Homebrew if required
+   ```zsh
+   xcode-select --install
+   ```
 
-Check whether Homebrew is installed:
+   If they are already installed, macOS may report that no installation is required. Verify Git:
 
-```bash
-brew --version
-```
+   ```zsh
+   git --version
+   command -v git
+   ```
 
-If it is not installed, use the current installation instructions at <https://brew.sh/>. Do not run installation commands copied from an unverified source.
+2. Download and install Visual Studio Code from the official VS Code download page. Open VS Code, press `Cmd + Shift + P`, and run **Shell Command: Install 'code' command in PATH**. Restart the terminal and verify:
 
-#### Step 5 — Install GitHub CLI
+   ```zsh
+   code --version
+   code .
+   ```
 
-```bash
-brew install gh
-```
+3. Install Homebrew if it is not already available. Use the current instructions at <https://brew.sh/>; do not run installation commands copied from an unverified source. Then install GitHub CLI:
 
-Verify:
+   ```zsh
+   brew --version
+   brew install gh
+   gh --version
+   ```
 
-```bash
-gh --version
-```
+#### Authenticate with GitHub (both operating systems)
 
-#### Step 6 — Authenticate with GitHub
+The GitHub CLI authentication commands are identical in PowerShell and zsh:
 
-```bash
+```text
 gh auth login
-```
-
-I select GitHub.com, choose the recommended browser-based authentication flow, and complete the browser prompts. Then I verify the session:
-
-```bash
 gh auth status
 ```
 
-VS Code can also sign in to GitHub through its Accounts menu. This is useful for features such as publishing a local repository and creating or managing pull requests through supported extensions.
+I select **GitHub.com**, choose the browser-based authentication flow, and complete the browser prompts. VS Code can also sign in through its **Accounts** menu. This enables supported GitHub features in the editor; it does not replace Git's local repository commands.
 
 ### 4.4 Configure Git identity and sensible defaults
 
-Git needs a name and email address to record in commit metadata.
+Git records a name and email address in each commit. These commands are identical in PowerShell and zsh; learners should use their own name and appropriate email address.
 
-```bash
+```text
 git config --global user.name "Your Name"
 git config --global user.email "your-github-noreply-or-training-email@example.com"
 git config --global init.defaultBranch main
+```
+
+Line-ending handling differs by operating system. I configure one of the following, then use the shared `.gitattributes` file in Section 5 to keep committed text files consistent.
+
+**Windows PowerShell:**
+
+```powershell
+git config --global core.autocrlf true
+```
+
+**macOS zsh:**
+
+```zsh
 git config --global core.autocrlf input
 ```
 
-I use the GitHub-provided `noreply` email if I do not want my personal email address exposed in public commit history. Learners should select their own appropriate email rather than copying the example address.
+I recommend a GitHub-provided `noreply` email when learners do not want a personal email address exposed in public commit history. Verify the configuration from either shell:
 
-Verify the configuration:
-
-```bash
+```text
 git config --global --list
-```
-
-To see where a setting came from:
-
-```bash
 git config --list --show-origin
 ```
 
 Optional settings that I may demonstrate:
 
-```bash
+```text
 git config --global pull.ff only
 git config --global push.autoSetupRemote true
 git config --global core.editor "code --wait"
 ```
 
-- `pull.ff only` makes a normal `git pull` refuse to create a merge commit automatically when a fast-forward is not possible. The learner must then decide whether to merge or rebase.
-- `push.autoSetupRemote true` automatically establishes an upstream for a new branch on its first push. I still teach `git push -u` explicitly because it makes the tracking relationship visible.
-- `core.editor` sets VS Code as Git's editor for operations that need an editor. It is optional.
+- `pull.ff only` makes a plain `git pull` stop when a fast-forward is not possible, so the developer must choose a merge or rebase deliberately.
+- `push.autoSetupRemote true` automatically establishes an upstream for a new branch on its first push. I still teach `git push -u` explicitly so learners understand the tracking relationship.
+- `core.editor "code --wait"` asks Git to open VS Code and wait when an operation needs an editor. If the `code` command is not on PATH, configure it first or skip this optional setting.
 
-### 4.5 Basic shell commands
+### 4.5 Essential shell commands
 
-These are shell commands, not Git commands:
+These commands belong to the shell, not to Git. I show the equivalent PowerShell and zsh forms side by side.
 
-| Command | Purpose |
-|---|---|
-| `pwd` | Print the current working directory |
-| `ls` | List directory contents |
-| `ls -la` | Include hidden files and detailed information |
-| `cd folder-name` | Move into a folder |
-| `cd ..` | Move to the parent folder |
-| `mkdir project-name` | Create a directory |
-| `touch file.txt` | Create an empty file if it does not exist |
-| `cat file.txt` | Print a file's contents |
-| `open .` | Open the current folder in Finder |
-| `clear` | Clear the terminal display |
-| `history` | Show shell command history |
-| `which git` | Show which Git executable is being used |
+| Task | Windows PowerShell | macOS zsh |
+|---|---|---|
+| Show current folder | `Get-Location` | `pwd` |
+| List files, including hidden files | `Get-ChildItem -Force` | `ls -la` |
+| Enter a folder | `Set-Location folder-name` | `cd folder-name` |
+| Move to parent folder | `Set-Location ..` | `cd ..` |
+| Create a folder | `New-Item -ItemType Directory project-name` | `mkdir project-name` |
+| Create an empty file | `New-Item -ItemType File file.txt` | `touch file.txt` |
+| Print a text file | `Get-Content file.txt` | `cat file.txt` |
+| Open current folder in file manager | `explorer .` | `open .` |
+| Clear terminal display | `Clear-Host` | `clear` |
+| Show shell command history | `Get-History` | `history` |
+| Locate the Git executable | `Get-Command git` | `command -v git` |
 
-I explain that shell commands and Git commands can be entered in the same terminal, but they are provided by different programs.
-
----
+PowerShell has aliases such as `ls` and `cat`, but I use the explicit cmdlet names in this table so learners can recognise PowerShell syntax. In Git commands and repository paths, forward slashes such as `.github/workflows/ci.yml` work on both operating systems.
 
 ## 5. Create the first repository
 
@@ -404,18 +415,36 @@ This is an alternative workflow. When I use `--clone`, I add the project files i
 
 ### 5.3 Create the first files locally
 
-If I created the repository on the GitHub website or used `gh repo create` without `--clone`, I create the local project folder and enter it:
+If I created the repository on the GitHub website or used `gh repo create` without `--clone`, I create the local project folder and enter it.
 
-```bash
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory sample-app-dev
+Set-Location sample-app-dev
+```
+
+**macOS zsh:**
+
+```zsh
 mkdir sample-app-dev
 cd sample-app-dev
 ```
 
 If I used `gh repo create ... --clone`, I enter the folder that the command created instead. I do not create a second folder with the same name.
 
-From the project directory:
+From the project directory, create the same folder structure and empty package marker files with the shell for your operating system.
 
-```bash
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory -Force src, tests, .github/workflows | Out-Null
+New-Item -ItemType File -Force src/__init__.py, tests/__init__.py
+```
+
+**macOS zsh:**
+
+```zsh
 mkdir -p src tests .github/workflows
 touch src/__init__.py tests/__init__.py
 ```
@@ -469,10 +498,12 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-Create `.gitignore`:
+Create `.gitignore` so operating-system metadata, virtual environments, Python cache files, editor-local settings, and secrets are not tracked:
 
 ```gitignore
 .DS_Store
+Thumbs.db
+Desktop.ini
 .venv/
 __pycache__/
 *.py[cod]
@@ -547,7 +578,7 @@ gh repo clone USERNAME/sample-app-dev
 
 ## 6. Git inside Visual Studio Code
 
-I open the project folder using `code .` or **File → Open Folder**. I then introduce the Source Control view. In a default VS Code layout, it is available from the activity bar or with the shortcut `Ctrl + Shift + G` (on macOS, the shortcut may be remapped by the user's keymap; the Source Control icon is the reliable fallback).
+I open the project folder using `code .` or **File → Open Folder**. I then introduce the Source Control view. The Source Control view is available from the Activity Bar. The usual shortcut is `Ctrl + Shift + G` on Windows and macOS; on macOS this shortcut uses the Control key. Keybindings can be changed, so the Activity Bar icon is the reliable fallback. The Command Palette shortcut is `Ctrl + Shift + P` on Windows and `Cmd + Shift + P` on macOS.
 
 ### 6.1 Main Git areas in VS Code
 
@@ -560,11 +591,11 @@ I open the project folder using `code .` or **File → Open Folder**. I then int
 | Branch indicator in the status bar | Current branch and branch switching |
 | Timeline view | File history and related timeline entries where available |
 | Source Control Graph | Commit and branch graph, depending on the installed VS Code version/extensions |
-| Integrated Terminal | Run Git, GitHub CLI and shell commands without leaving VS Code |
+| Integrated Terminal | Run Git and GitHub CLI without leaving VS Code; PowerShell is used on Windows and zsh on macOS |
 | Merge editor | Resolve merge conflicts visually |
 | Accounts menu | Sign in to GitHub and manage connected accounts |
 
-VS Code's Git support is built in. GitHub-specific capabilities can vary by installed extensions and VS Code version. I check the current UI on the teaching machine rather than promising that every icon or menu label is identical on every release.
+VS Code's Git support is built in. The editor is the same on both operating systems; only the integrated terminal shell differs. GitHub-specific capabilities can vary by installed extensions and VS Code version. I check the current UI on the teaching machine rather than promising that every icon or menu label is identical on every release.
 
 ### 6.2 Initialise a repository using VS Code
 
@@ -648,7 +679,7 @@ I keep extensions optional so the course does not depend on third-party software
 
 ## 7. Git CLI: core workflow and command options
 
-This section is the main terminal reference. I first explain the command, then explain the options and the situation in which I would use them.
+This section is the main terminal reference. Unless a block is labeled PowerShell or zsh, Git and GitHub CLI commands are the same in both shells. I first explain each command, its options, and the situation in which I would use it.
 
 > **Scope note:** Git contains many commands, subcommands, configuration keys and flags. No practical beginner course can teach every flag of every Git command. This reference covers the commands and options learners are most likely to use in daily development and CI/CD, plus selected advanced commands. I also teach learners how to discover the full manual for any command.
 
@@ -881,9 +912,9 @@ git stash list
 git stash show
 git stash show -p
 git stash apply
-git stash apply stash@{0}
+git stash apply 'stash@{0}'
 git stash pop
-git stash drop stash@{0}
+git stash drop 'stash@{0}'
 git stash clear
 git stash push -u -m "WIP including new files"
 git stash push -p
@@ -1200,7 +1231,7 @@ I explain these controls separately from branch rules:
 | Secrets | Where sensitive values used by workflows are stored |
 | Actions permissions | Which workflows and actions are permitted to run |
 
-**Free-tier note:** GitHub Free for personal accounts supports protected branches and repository rulesets on public repositories. The equivalent protections are not available for private personal repositories on the Free plan; private repository protections require an eligible paid plan. GitHub Free also limits access to deployment environments in private repositories. Standard GitHub-hosted runners are free and unlimited for public repositories; private repositories use included monthly compute and storage allowances, with charges possible if usage exceeds the included allowance. I therefore use public synthetic-data repositories for the no-cost class. I do not publish real credentials or private data to make this possible.
+**Free-tier note:** GitHub Free supports protected branches and repository rulesets on public repositories; private repositories need an eligible paid plan for these protections. Standard GitHub-hosted runners are free for public repositories, while private repositories use plan-specific allowances. I therefore use public repositories with synthetic code and data for this no-cost class. I verify current limits before each cohort using the [GitHub ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets) and [Actions billing documentation](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
 ### 9.7 Promote a change from Dev to SIT/QA
 
@@ -1337,7 +1368,7 @@ I explain the YAML from top to bottom:
 - `uses` invokes a reusable GitHub Action.
 - `run` executes a shell command on the runner.
 
-The action major versions shown (`v7`) reflect the current examples at the time this guide was prepared. I check the official action repository before teaching a future cohort because action major versions evolve. In security-sensitive production workflows, I explain the stronger practice of pinning actions to a verified full commit SHA and updating that pin deliberately.
+The `run:` commands execute on the `ubuntu-latest` GitHub-hosted runner using the runner's shell (bash by default), regardless of whether a learner uses PowerShell or zsh locally. The action major versions shown (`v7`) reflect the current examples at the time this guide was prepared. I check the official action repository before teaching a future cohort because action major versions evolve. In security-sensitive production workflows, I explain the stronger practice of pinning actions to a verified full commit SHA and updating that pin deliberately.
 
 ### 10.3 Commit and push the workflow
 
@@ -1474,7 +1505,7 @@ jobs:
           cat deployment-output/deployment.txt
 ```
 
-This workflow demonstrates manual dispatch, inputs, environment targeting and a deployment record. It does **not** deploy an application to a real server. I state that clearly to learners. The actual deployment target will be introduced in Phase 2.
+This workflow demonstrates manual dispatch, inputs, environment targeting and a deployment record. The commands inside `run:` execute on the Ubuntu runner in bash; they are not commands learners need to translate to PowerShell or zsh. It does **not** deploy an application to a real server. I state that clearly to learners. The actual deployment target will be introduced in Phase 2.
 
 ### 11.5 Run the workflow
 
@@ -1506,8 +1537,8 @@ I deliberately include a short troubleshooting exercise. Learners should become 
 
 | Problem | First checks | Typical resolution |
 |---|---|---|
-| `git` command not found | `git --version`, `which git`, command-line tools installation | Install/repair Apple's command-line tools and restart the terminal |
-| `code` command not found | `code --version` | Install the VS Code shell command in PATH and restart the terminal |
+| `git` command not found | Windows: `git --version`, `Get-Command git`; macOS: `git --version`, `command -v git` | Windows: install Git for Windows and reopen PowerShell; macOS: install Apple Command Line Tools and reopen the terminal |
+| `code` command not found | `code --version`; Windows: `Get-Command code`; macOS: `command -v code` | Windows: rerun VS Code User Setup with **Add to PATH** and reopen PowerShell; macOS: run **Shell Command: Install 'code' command in PATH** from the Command Palette and reopen the terminal |
 | Authentication failed | `gh auth status`, `git remote -v` | Re-authenticate with `gh auth login` or configure SSH/HTTPS credentials safely |
 | Push rejected because remote has new commits | `git status`, `git fetch`, inspect `git log --graph` | Integrate remote changes with a deliberate merge or rebase, then push |
 | No upstream branch | `git branch -vv` | `git push -u origin BRANCH_NAME` |
@@ -1541,7 +1572,7 @@ A small application is being developed and must be promoted through three stages
 
 ### Learner tasks
 
-1. Confirm that Git, GitHub CLI and VS Code are installed on macOS.
+1. Confirm that Git, GitHub CLI and VS Code are installed on Windows PowerShell or macOS zsh.
 2. Configure Git identity and authenticate to GitHub.
 3. Create the `sample-app-dev`, `sample-app-sit` and `sample-app-prod` repositories.
 4. Build the starter project in the development repository and push the initial commit.
@@ -1577,143 +1608,43 @@ A learner completes Phase 1 when they can explain and demonstrate the following 
 
 ## 14. How Phase 1 connects to Phase 2
 
-Phase 1 is deliberately designed so that Phase 2 can reuse its core concepts. I do not want learners to think that GitHub Actions or Git are tied to one programming language or one platform.
+I keep Phase 1 platform-neutral. The same repository layout, branches, pull requests, GitHub CLI, YAML and CI workflow can later hold a Databricks project. Phase 2 can add a Databricks CLI, a `databricks.yml` bundle definition, environment targets and bundle validation or deployment steps without changing the Git fundamentals taught here.
 
-| Phase 1 skill | Phase 2 application |
-|---|---|
-| Git repository structure | Store notebooks, Python modules, SQL, tests and deployment configuration |
-| Feature branches and pull requests | Review data-engineering and platform changes before merge |
-| Git CLI and GitHub CLI | Operate repositories and automate GitHub collaboration |
-| YAML | Define Databricks bundle resources and CI/CD workflows |
-| GitHub Actions CI | Run Python tests, static checks and bundle validation |
-| CD and environment promotion | Deploy Databricks resources to Dev, QA and Prod targets |
-| Secrets and permissions | Store workspace credentials and configure least-privilege deployment identities |
-| Release tags | Identify the version of a data-engineering project that was promoted |
+Databricks Asset Bundles are now called **Declarative Automation Bundles** in current documentation; DAB remains a familiar abbreviation. I will verify Free Edition compatibility with a small bundle proof of concept when I plan Phase 2. Phase 1 makes no assumption that Free Edition provides isolated Dev, QA and Prod workspaces or supports every production deployment pattern. The current reference is [Databricks Declarative Automation Bundles](https://docs.databricks.com/aws/en/dev-tools/bundles).
 
-### 14.1 Databricks terminology update
-
-Databricks Asset Bundles are now referred to in current documentation as **Declarative Automation Bundles**. The acronym DAB is still widely used in training and conversation. A bundle describes a project, including source files, resource definitions, configuration and tests, and the Databricks CLI can validate, deploy and run it.
-
-In Phase 2, I plan to add:
-
-- Databricks CLI installation and authentication on macOS.
-- `databricks.yml` and the bundle project structure.
-- Targets such as `dev`, `qa` and `prod`.
-- Resource definitions for a small job or pipeline.
-- `databricks bundle validate`.
-- `databricks bundle deploy -t dev`.
-- Running a deployed bundle and inspecting its result.
-- CI validation and controlled deployment through GitHub Actions.
-- Secrets and deployment identity configuration.
-
-### 14.2 Can Databricks Free Edition be used for DAB training?
-
-My recommendation is to **try Databricks Free Edition first for a constrained Phase 2 proof of concept**, rather than immediately using a paid Azure or Databricks trial.
-
-The current Databricks documentation explains Declarative Automation Bundles as a Databricks CLI capability and documents bundle validation, deployment and run commands. The Free Edition documentation confirms that jobs and Lakeflow pipelines are available with limits, but Free Edition is serverless-only and has one workspace. Databricks documentation does not explicitly promise that every bundle resource or every enterprise deployment pattern is supported in Free Edition.
-
-A recent Databricks Community response gives practical Free Edition adaptations for a bundle lab: use serverless compute, remove cluster configuration from job tasks, define an `environment_key` for applicable Python script/wheel/dbt tasks, set pipelines to serverless, keep within the five-concurrent-job-task limit and avoid steps requiring multiple workspaces. The response also cautions that some workspace-UI bundle guidance is not explicitly confirmed in the product documentation. I therefore treat Free Edition compatibility as **practical but constrained, and something to test with a small bundle before finalising the lesson**.
-
-Important Free Edition constraints to account for:
-
-- One serverless workspace per account.
-- No classic compute or custom compute configurations.
-- Limited serverless compute and fair-usage quotas.
-- Up to five concurrent job tasks per account.
-- One active pipeline per pipeline type.
-- No account console or account-level APIs.
-- No SSO/SCIM or enterprise security configuration.
-- Intended for learning and non-commercial use; it is not a production platform and has no SLA.
-
-Because there is only one workspace, I can demonstrate targets such as `dev`, `qa` and `prod` as separate bundle targets or separate resource namespaces inside that workspace. I cannot honestly represent that as three isolated enterprise workspaces. For a true multi-workspace promotion demonstration, I would need eligible additional workspaces, a trial or a paid platform arrangement.
-
-### 14.3 Databricks CLI setup for Phase 2 (not required in Phase 1)
-
-On macOS, the current official installation path uses Homebrew:
-
-```bash
-brew tap databricks/tap
-brew trust databricks/tap
-brew install databricks
-```
-
-The official Databricks CLI documentation also provides a direct Homebrew formula command:
-
-```bash
-brew install databricks/tap/databricks
-```
-
-Then verify and authenticate:
-
-```bash
-databricks version
-databricks auth login --host https://YOUR-WORKSPACE-URL
-databricks current-user me
-```
-
-The exact authentication mode should be selected based on the workspace and current Databricks guidance. I do not store workspace tokens in Git or in a committed YAML file.
-
-### 14.4 Is Azure DevOps required?
-
-No. Azure DevOps is not required for Phase 1, and it is not automatically bundled into an Azure free-trial subscription in the way a learner might expect. Azure DevOps Services has its own free tier. Current Microsoft documentation lists five free Basic users, unlimited private Azure Repos, Azure Boards, 2 GiB of Azure Artifacts storage, one Microsoft-hosted parallel job with up to 1,800 minutes per month after the required billing setup, and one self-hosted parallel job. The Microsoft-hosted free parallel-job grant requires linking a valid Azure subscription to the DevOps organisation for private projects.
-
-An Azure free account/trial and Azure DevOps Services are separate decisions:
-
-- Azure free account/trial is relevant when I need Azure cloud resources to host a deployment target.
-- Azure DevOps Services is relevant when I specifically want to teach Azure Repos, Azure Pipelines, Boards or Artifacts.
-- GitHub Actions is sufficient for the GitHub-based Phase 1 and can also orchestrate a later Databricks bundle deployment.
-
-I therefore recommend this sequence:
-
-1. Complete Phase 1 using GitHub Free and GitHub Actions.
-2. Test one minimal Databricks bundle in Free Edition.
-3. If the course needs isolated Dev/QA/Prod workspaces or Azure-hosted deployment targets, evaluate an Azure or Databricks trial with budgets, alerts and resource cleanup configured before provisioning resources.
-4. Add Azure DevOps only if Azure Pipelines or Azure Repos is a specific learning objective; do not add it merely because the course discusses CI/CD.
+Azure DevOps and an Azure trial are outside this phase. They are not required to teach Git, GitHub, VS Code or GitHub Actions.
 
 ---
 
 ## 15. Official reference links
 
-I use the following official documentation as the source of truth for product behaviour. Pricing and free-tier limits can change, so I re-check them before delivering a new cohort.
+I use official documentation for product behaviour and check plan limits again before teaching a new cohort.
 
-### Git and macOS
+### Git, Windows, macOS, and Visual Studio Code
 
 - Git documentation: <https://git-scm.com/docs>
-- Git book: <https://git-scm.com/book/en/v2>
-- Git reference: <https://git-scm.com/docs/user-manual>
+- Pro Git book: <https://git-scm.com/book/en/v2>
+- Git for Windows installation: <https://git-scm.com/install/win>
 - Apple Command Line Tools: <https://developer.apple.com/xcode/resources/>
 - Homebrew: <https://brew.sh/>
-- Visual Studio Code: <https://code.visualstudio.com/>
+- WinGet documentation: <https://learn.microsoft.com/en-us/windows/package-manager/winget/>
+- GitHub CLI installation: <https://cli.github.com/manual/installation>
+- Visual Studio Code for Windows: <https://code.visualstudio.com/docs/setup/windows>
+- VS Code command-line interface: <https://code.visualstudio.com/docs/configure/command-line>
 - VS Code source control: <https://code.visualstudio.com/docs/sourcecontrol/overview>
+- VS Code branches and worktrees: <https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees>
 
 ### GitHub and GitHub Actions
 
-- GitHub plans: <https://docs.github.com/en/get-started/learning-about-github/githubs-plans>
 - GitHub CLI quickstart: <https://docs.github.com/en/github-cli/github-cli/quickstart>
 - GitHub CLI authentication: <https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli>
-- Repository quickstart: <https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories>
+- Create a repository: <https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories>
 - Protected branches: <https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches>
 - Repository rulesets: <https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets>
 - GitHub Actions: <https://docs.github.com/en/actions>
-- Actions billing and usage: <https://docs.github.com/en/actions/concepts/billing-and-usage>
+- Actions billing and usage: <https://docs.github.com/en/billing/concepts/product-billing/github-actions>
 - GitHub Environments: <https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments>
 - Build and test Python with GitHub Actions: <https://docs.github.com/en/actions/tutorials/build-and-test-code/python>
-
-### Databricks (Phase 2)
-
-- Declarative Automation Bundles: <https://docs.databricks.com/aws/en/dev-tools/bundles>
-- Bundle commands: <https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands>
-- Databricks CLI installation: <https://docs.databricks.com/aws/en/dev-tools/cli/install>
-- Databricks Free Edition limitations: <https://docs.databricks.com/aws/en/getting-started/free-edition-limitations>
-- Free Edition vs free trial: <https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition>
-- Databricks CI/CD and DevOps: <https://docs.databricks.com/aws/en/getting-started/starter-journey/ci-cd-devops>
-- Databricks Community guidance on adapting a bundle lab to Free Edition: <https://community.databricks.com/t5/data-engineering/automated-deployment-with-declarative-automation-bundles-demo/m-p/177752>
-
-### Azure DevOps (optional Phase 2 alternative)
-
-- Azure DevOps free-tier overview: <https://learn.microsoft.com/en-us/azure/devops/organizations/billing/overview>
-- Azure Pipelines parallel jobs and free limits: <https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs>
-- Azure DevOps free-tier billing FAQ: <https://learn.microsoft.com/en-us/azure/devops/organizations/billing/billing-faq>
 
 ---
 
@@ -1721,5 +1652,5 @@ I use the following official documentation as the source of truth for product be
 
 I close Phase 1 with one principle: **Git records the history of change; CI checks the change; CD controls how a validated version moves to an environment.**
 
-A developer should be able to explain not only which command to run, but also what state the repository is in before the command, what the command changes, and how to verify the result afterwards. Once learners understand that model, they are ready to apply the same disciplines to SQL projects, Python pipelines, notebooks, Databricks jobs, Declarative Automation Bundles and cloud deployment workflows.
+A developer should be able to explain not only which command to run, but also what state the repository is in before the command, what the command changes, and how to verify the result afterwards. Once learners understand that model, I can carry the same disciplines into later training on SQL projects, Python pipelines, notebooks, Databricks jobs, Declarative Automation Bundles and cloud deployment workflows.
 
